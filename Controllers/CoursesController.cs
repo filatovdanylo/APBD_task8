@@ -16,7 +16,9 @@ namespace APBD_task8.Controllers
         [HttpGet]
         public async Task<IActionResult> GetCouses([FromQuery] bool activeOnly)
         {
-            return Ok(await _coursesService.GetCoursesAsync(activeOnly));
+            var courses = await _coursesService.GetCoursesAsync(activeOnly);
+
+            return Ok(courses);
         }
 
 
@@ -25,9 +27,11 @@ namespace APBD_task8.Controllers
         {
             try
             {
-                return Ok(await _coursesService.GetCourseAssignmentsAsync(id, publishedOnly));
+                var assignments = await _coursesService.GetCourseAssignmentsAsync(id, publishedOnly);
+
+                return Ok(assignments);
             }
-            catch (NotFoundException ex)
+            catch (InvalidOperationException ex)
             {
                 return NotFound(ex.Message);
             }
