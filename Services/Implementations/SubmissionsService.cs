@@ -22,7 +22,7 @@ namespace APBD_task8.Services.Implementations
         {
             if (string.IsNullOrWhiteSpace(dto.RepositoryUrl) || !dto.RepositoryUrl.StartsWith("https://"))
             {
-                throw new ArgumentException("RepositoryUrl must start with https://");
+                throw new ArgumentException("Repository URL must start with https");
             }
 
             var student = await _context.Students
@@ -32,10 +32,14 @@ namespace APBD_task8.Services.Implementations
             int studentId = dto.StudentId;
 
             if (student == null)
+            {
                 throw new InvalidOperationException($"Student with id {studentId} doesnt exists");
+            }
 
             if (!student.IsActive)
+            {
                 throw new ConflictException($"Student with id {studentId} is not active");
+            }
 
             var assignment = await _context.Assignments
                 .AsNoTracking()
@@ -62,13 +66,12 @@ namespace APBD_task8.Services.Implementations
 
             if (!isEnrolled)
             {
-                throw new ConflictException($"Student with id {studentId} is not enrolled in this course");
+                throw new ConflictException($"Student with id {studentId} is not enroled in this course");
             }
 
             var alreadySubmitted = await _context.Submissions
                 .AnyAsync(s =>
-                    s.StudentId == dto.StudentId &&
-                    s.AssignmentId == dto.AssignmentId);
+                    s.StudentId == dto.StudentId && s.AssignmentId == dto.AssignmentId);
 
             if (alreadySubmitted)
             {
@@ -110,7 +113,7 @@ namespace APBD_task8.Services.Implementations
 
             if (submission.Status == "Graded")
             {
-                throw new ArgumentException("Cannot delete a graded submission");
+                throw new ArgumentException($"Cannot delete a graded submission with id {id}");
             }
 
             _context.Submissions.Remove(submission);

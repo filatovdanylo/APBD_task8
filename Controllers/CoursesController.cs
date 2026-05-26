@@ -18,6 +18,11 @@ namespace APBD_task8.Controllers
         {
             var courses = await _coursesService.GetCoursesAsync(activeOnly);
 
+            if (courses == null)
+            {
+                return NotFound();
+            }
+
             return Ok(courses);
         }
 

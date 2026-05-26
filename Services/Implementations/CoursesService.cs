@@ -37,9 +37,9 @@ namespace APBD_task8.Services.Implementations
                 }).ToListAsync();
         }
 
-        public Task<List<CourseDto>> GetCoursesAsync(bool activeOnly)
+        public async Task<List<CourseDto>?> GetCoursesAsync(bool activeOnly)
         {
-            var courses = _context.Courses
+            var courses = await _context.Courses
                 .AsNoTracking()
                 .Where(c => !activeOnly && c.IsActive)
                 .Select(c => new CourseDto
@@ -50,6 +50,11 @@ namespace APBD_task8.Services.Implementations
                     Credits = c.Credits,
                     AssignmentCount = c.Assignments.Count()
                 }).ToListAsync();
+
+            if (courses.Count == 0)
+            {
+                return null;
+            }
 
             return courses;
         }
