@@ -22,7 +22,7 @@ namespace APBD_task8.Controllers
         }
 
 
-        [HttpGet("{id}/assignments")]
+        [HttpGet("{id:int}/assignments")]
         public async Task<IActionResult> GetCourseAssignments(int id, [FromQuery] bool publishedOnly)
         {
             try
